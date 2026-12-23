@@ -4,7 +4,8 @@ The capability type `device`: a hardware interface of the host, such as `kvm`, t
 
 ## What it provides
 
-- `type:device` — an entry of `need:` or `use:` that names a device. No node reaches a device that it does not name.
+- `type:device` — an entry of `need:` or `use:` that names a device. A deployment is given no device that
+  nothing in it names.
 
 ## Use it
 
@@ -32,7 +33,8 @@ emulator:
 ```
 
 - Under `need:`, the deployment does not start on a host without the device. Under `use:`, it starts without it.
-- Deployments share a device. With `exclusive: true`, one deployment has it alone while it runs.
+- Deployments share a device, unless the driver takes it away from the host, as `libvirt` and `qemu` do. With
+  `exclusive: true`, one deployment has it alone while it runs.
 
 | Name | Device |
 |---|---|

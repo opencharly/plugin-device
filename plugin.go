@@ -1,7 +1,7 @@
 // Package device serves the capability type `device`: a hardware interface of the host, such as `kvm`.
 //
-// Core calls NewServer in its own process for the copy its binary carries, and cmd/serve starts the
-// same server as a process of its own (D-CORE-4, D-PROTO-3).
+// cmd/serve starts the server as a process of its own. A charly binary that carries the plugin calls NewServer in
+// its own process (D-CORE-4, D-PROTO-3).
 package device
 
 import (
@@ -9,8 +9,7 @@ import (
 	pb "github.com/opencharly/spec/proto"
 )
 
-// NewServer is the plugin's method-table server. The driver of the deployment grants a device (D-CAP-2), so a
-// binding carries the name alone.
+// NewServer is the plugin's method-table server. The driver of the deployment grants the device itself (D-CAP-2).
 func NewServer() pb.CharlyServer {
 	return sdk.NewTypeServer("github.com/opencharly/plugin-device", "device", nil)
 }
