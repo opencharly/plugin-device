@@ -8,7 +8,17 @@ The capability type `device`: a hardware interface of the host, such as `kvm`, t
 
 ## Use it
 
-The type is built into charly, so a repository's `charly.yml` names it directly.
+A repository that names the type declares this plugin in its `charly.yml`, unless its charly has the type built in:
+
+```yaml
+plugin:
+  device: '@github.com/opencharly/plugin-device:<release>'
+```
+
+`<release>` is one of the [tags of this repository](https://github.com/opencharly/plugin-device/tags). Without the
+declaration, `charly box validate` answers that no plugin serves the type.
+
+A node then names the devices it is given:
 
 ```yaml
 emulator:
