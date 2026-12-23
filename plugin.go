@@ -9,8 +9,8 @@ import (
 	pb "github.com/opencharly/spec/proto"
 )
 
-// NewServer is the plugin's method-table server. The driver of the deployment grants a device (DESIGN §8.1),
-// so a binding carries nothing beyond its name.
+// NewServer is the plugin's method-table server. The driver of the deployment grants a device (D-CAP-2), so a
+// binding carries the name alone.
 func NewServer() pb.CharlyServer {
 	return sdk.NewTypeServer("github.com/opencharly/plugin-device", "device", nil)
 }
