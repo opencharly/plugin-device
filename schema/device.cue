@@ -2,8 +2,8 @@ package schema
 
 import "github.com/opencharly/spec/schema"
 
-// #DeviceType — the row of the capability type `device` (D-CAP-2). Core leases each device that a
-// deployment is granted (D-HW-8).
+// #DeviceType — the row of the capability type `device` (D-DEVICE-1). Core leases each device that a
+// deployment is granted (D-DEVICE-3).
 #DeviceType: {
 	key: or(_deviceWord)
 	need: {}
